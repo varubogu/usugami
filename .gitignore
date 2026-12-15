@@ -1,0 +1,4 @@
+/target
+/usugami-data
+*.usugami-tmp
+/dist

@@ -1,0 +1,29 @@
+[package]
+name = "usugami"
+description = "A very light, fast text editor with profiles, tabs and an explorer"
+edition.workspace = true
+version.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "usugami"
+path = "src/main.rs"
+
+[dependencies]
+usugami-core = { path = "../usugami-core" }
+# glow (OpenGL) starts faster and is far smaller than wgpu; accesskit, wgpu and
+# persistence are left out to keep startup time and binary size down.
+eframe = { version = "0.38", default-features = false, features = ["glow", "x11", "wayland", "clipboard", "default_fonts"] }
+egui_system_font_provider = "0.38"
+memmap2 = "0.9"
+rfd = "0.18"
+directories = "6"
+serde = { version = "1", features = ["derive"] }
+toml = "1"
+thiserror = "2"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_UI_Shell", "Win32_System_Console"] }
+
+[dev-dependencies]
+tempfile = "3"

@@ -1,0 +1,12 @@
+[package]
+name = "usugami-core"
+description = "UI-independent core of the usugami text editor: text buffer, documents, encodings, profiles"
+edition.workspace = true
+version.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+memchr = "2.8"
+encoding_rs = "0.8"
+serde = { version = "1", features = ["derive"] }
+unicode-width = "0.2"
